@@ -1,0 +1,38 @@
+Total Titles:
+
+   Total Titles =
+   COUNT('Sheet1'[show_id])
+
+Movies:
+
+   Movies =
+    CALCULATE(
+    COUNT('Sheet1'[show_id]),
+    'Sheet1'[type] = "Movie"
+)
+
+TV Shows:
+
+   TV Shows =
+    CALCULATE(
+    COUNT('Sheet1'[show_id]),
+    'Sheet1'[type] = "TV Show"
+)
+
+Countries :
+
+    Countries =
+    DISTINCTCOUNT('Country Table'[country])
+
+Directors:
+
+    Directors =
+    DISTINCTCOUNT('Sheet1'[director])   
+
+Date Table :
+
+    DateTable =
+    CALENDAR(
+    MIN('Sheet1'[date_added]),
+    MAX('Sheet1'[date_added])
+)
